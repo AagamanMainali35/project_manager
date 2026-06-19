@@ -13,6 +13,9 @@ WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
+# Tell uv to create the virtual environment outside the /app folder
+ENV UV_PROJECT_ENVIRONMENT="/opt/venv"
+
 # Leverage cache mounts and bind mounts for fast layer caching
 # Installs dependencies into a virtual environment (.venv) without copying project code yet
 RUN --mount=type=cache,target=/root/.cache/uv \
@@ -34,10 +37,10 @@ ENV PYTHONUNBUFFERED=1
 RUN useradd -u 10001 -m django-user
 
 # Copy the built virtual environment from the builder stage
-COPY --from=builder /app/.venv /app/.venv
+COPY --from=builder /opt/venv /opt/venv
 
 # Pre-pend the virtual environment's binaries to the system PATH
-ENV PATH="/app/.venv/bin:$PATH"
+ENV PATH="/opt/venv/bin:$PATH"
 
 # Copy the remaining Django source code and fix ownership permissions
 COPY --chown=django-user:django-user . /app
