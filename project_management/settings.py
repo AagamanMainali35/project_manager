@@ -112,11 +112,62 @@ USE_TZ = True
 
 
 # Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/5.2/howto/static-files/
+STATIC_URL = "/static/"
+STATIC_ROOT = f"{BASE_DIR}/frontend/"
+STATIC_DIRS = [
+    BASE_DIR / "static",
+]
 
-STATIC_URL = "static/"
+
+# Media files (Different type of files)
+MEDIA_URL = "/media/"
+MEDIA_ROOT = f"{BASE_DIR}/public/media/"
+
 
 # Default primary key field type
-# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
-
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
+LOGGING = {
+    "version": 1,
+
+    "disable_existing_loggers": False,
+
+    "formatters": {
+        "formatted_log": {
+            "format": "{levelname} {filename} {lineno} {message}",
+            "style": "{",
+        },
+        "rich":{
+            "()":"project_management.logging.RichFormatter"
+        }
+    },
+
+    "handlers": {
+
+        "console_log": {
+            "class": "logging.StreamHandler",
+            "formatter": "formatted_log",
+        },
+
+        "file_log": {
+            "class": "logging.handlers.RotatingFileHandler",
+            "filename": "logs/app.log",
+            "formatter": "formatted_log",
+            "maxBytes": 1024 * 1024 * 5,
+            "backupCount": 3,
+        },
+
+    },
+
+    "loggers": {
+        "apps": {
+            "handlers": [
+                "console_log",
+                "file_log"
+            ],
+            "level": "INFO",
+        },
+
+    },
+}
