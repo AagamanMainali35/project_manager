@@ -3,11 +3,18 @@
 
 import os
 import sys
+from pathlib import Path
+
+from django.conf import settings
 
 
 def main():
     """Run administrative tasks."""
+    BASE_DIR = Path(__file__).resolve().parent.parent
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "project_management.settings")
+
+    # Add the 'apps' directory to the Python path
+    sys.path.insert(0, str(BASE_DIR / "apps"))
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:

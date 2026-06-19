@@ -12,9 +12,10 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 from pathlib import Path
 
+from decouple import config
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
@@ -74,11 +75,25 @@ WSGI_APPLICATION = "project_management.wsgi.application"
 
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": config("DATABASE_NAME", default="db_name"),
+        "USER": config("DB_USER", default="db_user"),
+        "PASSWORD": config("DB_PASSWORD", default="db_password"),
+        "HOST": config("DB_HOST", default="db_host"),
+        "PORT": config("DB_PORT", default="5432"),
     }
 }
 
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels_redis.core.RedisChannelLayer",
+        "CONFIG": {
+            "hosts": [
+                ("redis", 6379),
+            ],
+        },
+    },
+}
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
@@ -126,48 +141,3 @@ MEDIA_ROOT = f"{BASE_DIR}/public/media/"
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-
-
-LOGGING = {
-    "version": 1,
-
-    "disable_existing_loggers": False,
-
-    "formatters": {
-        "formatted_log": {
-            "format": "{levelname} {filename} {lineno} {message}",
-            "style": "{",
-        },
-        "rich":{
-            "()":"project_management.logging.RichFormatter"
-        }
-    },
-
-    "handlers": {
-
-        "console_log": {
-            "class": "logging.StreamHandler",
-            "formatter": "formatted_log",
-        },
-
-        "file_log": {
-            "class": "logging.handlers.RotatingFileHandler",
-            "filename": "logs/app.log",
-            "formatter": "formatted_log",
-            "maxBytes": 1024 * 1024 * 5,
-            "backupCount": 3,
-        },
-
-    },
-
-    "loggers": {
-        "apps": {
-            "handlers": [
-                "console_log",
-                "file_log"
-            ],
-            "level": "INFO",
-        },
-
-    },
-}
