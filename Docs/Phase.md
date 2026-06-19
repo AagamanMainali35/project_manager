@@ -621,5 +621,3 @@ Create containers:
 [ ] Celery worker
 
 [ ] Celery beat
-
-
