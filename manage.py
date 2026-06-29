@@ -10,7 +10,7 @@ from django.conf import settings
 
 def main():
     """Run administrative tasks."""
-    BASE_DIR = Path(__file__).resolve().parent.parent
+    BASE_DIR = Path(__file__).resolve().parent
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "project_management.settings")
 
     # Add the 'apps' directory to the Python path
