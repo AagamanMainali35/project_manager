@@ -1,5 +1,5 @@
 from core.models import Base
-from django.contrib.auth.models import AbstractUser, Permission
+from django.contrib.auth.models import AbstractUser, BaseUserManager, Permission
 from django.db import models
 
 
